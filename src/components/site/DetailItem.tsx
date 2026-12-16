@@ -1,4 +1,4 @@
-import { Callout, Text } from "@radix-ui/themes";
+import { Box, Text } from "@radix-ui/themes";
 
 type DetailItemProps = {
   label: string;
@@ -7,15 +7,19 @@ type DetailItemProps = {
 
 export const DetailItem = ({ label, value }: DetailItemProps) => {
   return (
-    <Callout.Root size="1">
-      <Callout.Text>
-        <Text color="gray" size="1" style={{ display: "block" }} weight="medium">
-          {label}
-        </Text>
-        <Text size="2" weight="bold">
-          {value}
-        </Text>
-      </Callout.Text>
-    </Callout.Root>
+    <Box
+      style={{
+        backgroundColor: "var(--gray-3)",
+        borderRadius: "var(--radius-3)",
+        padding: "12px",
+      }}
+    >
+      <Text color="gray" size="1" style={{ display: "block" }} weight="medium">
+        {label}
+      </Text>
+      <Text size="2" weight="bold">
+        {value}
+      </Text>
+    </Box>
   );
 };

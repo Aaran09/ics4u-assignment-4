@@ -1,15 +1,14 @@
-import type { ImageCell } from "@ics4u-assignment-04/types";
-import { Box, Flex, Grid, Heading, Text } from "@radix-ui/themes";
+import { Box, Flex, Grid, Inset, Text } from "@radix-ui/themes";
+import type { ImageCell } from "../../types";
 
 type ImageGridProps = {
   images: ImageCell[];
-  columns?: string;
-  onClick?: (image: ImageCell) => void;
+  onClick: (image: ImageCell) => void;
 };
 
-export const ImageGrid = ({ images, columns = "5", onClick }: ImageGridProps) => {
+export const ImageGrid = ({ images, onClick }: ImageGridProps) => {
   return (
-    <Grid columns={columns} gap="5">
+    <Grid columns="5" gap="5">
       {images.map((image) => (
         <Box
           key={image.id}
@@ -17,29 +16,38 @@ export const ImageGrid = ({ images, columns = "5", onClick }: ImageGridProps) =>
             backgroundColor: "var(--gray-3)",
             borderRadius: "var(--radius-3)",
             overflow: "hidden",
+            position: "relative",
           }}
         >
-          <Flex direction="column" onClick={() => onClick?.(image)} style={{ cursor: onClick ? "pointer" : "default" }}>
-            <img
-              alt={image.primaryText}
-              src={image.imageUrl}
-              style={{ display: "block", height: "300px", objectFit: "cover", width: "100%" }}
-            />
+          <Box>
+            <Inset>
+              <img
+                alt={image.primaryText}
+                onClick={() => onClick(image)}
+                src={image.imageUrl}
+                style={{
+                  display: "block",
+                  height: "300px",
+                  objectFit: "cover",
+                  width: "100%",
+                }}
+              />
+            </Inset>
             {(image.primaryText || image.secondaryText) && (
-              <Flex direction="column" p="3">
+              <Flex align="center" direction="column" p="3">
                 {image.primaryText && (
-                  <Heading align="center" size="3" wrap="balance">
+                  <Text size="2" truncate weight="bold">
                     {image.primaryText}
-                  </Heading>
+                  </Text>
                 )}
                 {image.secondaryText && (
-                  <Text align="center" size="3" style={{ color: "var(--accent-9)" }} weight="bold">
+                  <Text color="blue" size="2" truncate weight="bold">
                     {image.secondaryText}
                   </Text>
                 )}
               </Flex>
             )}
-          </Flex>
+          </Box>
         </Box>
       ))}
     </Grid>

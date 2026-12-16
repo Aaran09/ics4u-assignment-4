@@ -6,12 +6,12 @@ type ToggleGroupProps = {
     value: string;
     label: string;
   }>;
-  onClick: (value: string) => void;
+  onChange: (value: string) => void;
 };
 
-export const ToggleGroup = ({ value, options, onClick }: ToggleGroupProps) => {
+export const ToggleGroup = ({ value, options, onChange }: ToggleGroupProps) => {
   return (
-    <SegmentedControl.Root onValueChange={onClick} value={value}>
+    <SegmentedControl.Root onValueChange={onChange} value={value}>
       {options.map((option) => (
         <SegmentedControl.Item key={option.value} value={option.value}>
           {option.label}
