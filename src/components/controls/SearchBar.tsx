@@ -1,18 +1,16 @@
 import { TextField } from "@radix-ui/themes";
-import type { ChangeEvent, ComponentProps } from "react";
+import type { ChangeEvent } from "react";
 import { LuSearch } from "react-icons/lu";
 import { ICON_SIZE } from "../../constants";
 
 type SearchBarProps = {
   value: string;
   onChange: (event: ChangeEvent<HTMLInputElement>) => void;
-  placeholder?: string;
-  radius?: ComponentProps<typeof TextField.Root>["radius"];
 };
 
-export const SearchBar = ({ value, onChange, placeholder = "Search movies...", radius }: SearchBarProps) => {
+export const SearchBar = ({ value, onChange }: SearchBarProps) => {
   return (
-    <TextField.Root onChange={onChange} placeholder={placeholder} radius={radius} value={value}>
+    <TextField.Root onChange={onChange} placeholder="Search movies..." value={value}>
       <TextField.Slot>
         <LuSearch size={ICON_SIZE} />
       </TextField.Slot>

@@ -5,7 +5,6 @@ type LinkGroupProps = {
   items: Array<{
     label: string;
     to: string;
-    match?: string;
   }>;
 };
 
@@ -15,7 +14,7 @@ export const LinkGroup = ({ items }: LinkGroupProps) => {
   return (
     <TabNav.Root>
       {items.map((item) => {
-        const basePath = item.match ?? item.to.split("?")[0];
+        const basePath = item.to.split("?")[0];
         const isActive = pathname.includes(basePath);
 
         return (
