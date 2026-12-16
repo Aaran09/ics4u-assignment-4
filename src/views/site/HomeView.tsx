@@ -16,7 +16,7 @@ export const HomeView = () => {
               <Text color="gray" size="5">
                 Explore movies and discover people using a fast, modern interface.
               </Text>
-              <Button onClick={() => navigate("/trending?interval=day&page=1")} size="3">
+              <Button onClick={() => navigate("/movie/category/now_playing")} size="3">
                 Enter
               </Button>
             </Flex>

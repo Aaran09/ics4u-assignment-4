@@ -1,3 +1,4 @@
+export * from "./movies/CategoryView";
 export * from "./movies/MovieView";
 export * from "./movies/ReviewsView";
 export * from "./movies/SearchView";

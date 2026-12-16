@@ -5,5 +5,7 @@ export * from "./controls/ToggleGroup";
 export * from "./images/ImageGrid";
 export * from "./site/DetailItem";
 export * from "./site/ErrorBoundary";
+export * from "./site/Footer";
+export * from "./site/Header";
 export * from "./site/Loading";
 export * from "./site/Modal";

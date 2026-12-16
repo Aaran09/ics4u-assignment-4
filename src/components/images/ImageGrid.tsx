@@ -1,4 +1,4 @@
-import { Box, Flex, Grid, Inset, Text } from "@radix-ui/themes";
+import { Box, Flex, Grid, Heading, Text } from "@radix-ui/themes";
 import type { ImageCell } from "../../types";
 
 type ImageGridProps = {
@@ -16,38 +16,29 @@ export const ImageGrid = ({ images, onClick }: ImageGridProps) => {
             backgroundColor: "var(--gray-3)",
             borderRadius: "var(--radius-3)",
             overflow: "hidden",
-            position: "relative",
           }}
         >
-          <Box>
-            <Inset>
-              <img
-                alt={image.primaryText}
-                onClick={() => onClick(image)}
-                src={image.imageUrl}
-                style={{
-                  display: "block",
-                  height: "300px",
-                  objectFit: "cover",
-                  width: "100%",
-                }}
-              />
-            </Inset>
+          <Flex direction="column" onClick={() => onClick(image)} style={{ cursor: "pointer" }}>
+            <img
+              alt={image.primaryText}
+              src={image.imageUrl}
+              style={{ display: "block", height: "300px", objectFit: "cover", width: "100%" }}
+            />
             {(image.primaryText || image.secondaryText) && (
-              <Flex align="center" direction="column" p="3">
+              <Flex direction="column" p="3">
                 {image.primaryText && (
-                  <Text size="2" truncate weight="bold">
+                  <Heading align="center" size="3" wrap="balance">
                     {image.primaryText}
-                  </Text>
+                  </Heading>
                 )}
                 {image.secondaryText && (
-                  <Text color="blue" size="2" truncate weight="bold">
+                  <Text align="center" size="3" style={{ color: "var(--accent-9)" }} weight="bold">
                     {image.secondaryText}
                   </Text>
                 )}
               </Flex>
             )}
-          </Box>
+          </Flex>
         </Box>
       ))}
     </Grid>
