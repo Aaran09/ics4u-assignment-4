@@ -1,5 +1,5 @@
 {
-  "chat.disableAIFeatures": false,
+  "chat.disableAIFeatures": true,
   "editor.codeActionsOnSave": {
     "source.fixAll": "always",
     "source.removeUnusedImports": "always"

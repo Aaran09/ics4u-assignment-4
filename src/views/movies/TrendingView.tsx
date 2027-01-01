@@ -1,62 +1,40 @@
-import { Flex, Heading } from "@radix-ui/themes";
-import { useNavigate, useSearchParams } from "react-router-dom";
-import { ImageGrid, Loading, Pagination, ToggleGroup } from "../../components";
-import { TRENDING_MOVIE } from "../../constants";
-import { useTmdb } from "../../hooks";
-import type { ImageCell, MovieResponse } from "../../types";
-import { getImageUrl } from "../../utils";
+import { ImageGrid, LinkGroup, Loading, ToggleGroup } from "@ics4u-assignment-04/components";
+import { INTERVAL_OPTIONS, TRENDING_MOVIE, TRENDING_TV } from "@ics4u-assignment-04/constants";
+import { useTmdb } from "@ics4u-assignment-04/hooks";
+import type { ListsResponse } from "@ics4u-assignment-04/types";
+import { toImageCells } from "@ics4u-assignment-04/utils";
+import { Flex, Section } from "@radix-ui/themes";
+import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 
 export const TrendingView = () => {
   const navigate = useNavigate();
+  const media = useParams().media === "tv" ? "tv" : "movie";
   const [searchParams, setSearchParams] = useSearchParams();
   const interval = searchParams.get("interval") || "day";
-  const page = Number(searchParams.get("page")) || 1;
-  const { data } = useTmdb<MovieResponse>(`${TRENDING_MOVIE}/${interval}`, { page, time_window: interval });
-
-  const handleIntervalChange = (value: string) => {
-    setSearchParams((prev) => {
-      const next = new URLSearchParams(prev);
-
-      next.set("interval", value);
-      next.set("page", "1");
-      return next;
-    });
-  };
-
-  const handlePageChange = (newPage: number) => {
-    setSearchParams((prev) => {
-      const next = new URLSearchParams(prev);
-
-      next.set("page", String(newPage));
-      return next;
-    });
-  };
-
-  const gridData: ImageCell[] = (data?.results ?? []).map((result) => ({
-    id: result.id,
-    imageUrl: getImageUrl(result.poster_path),
-    primaryText: result.original_title,
-  }));
+  const { data } = useTmdb<ListsResponse>(`${media === "tv" ? TRENDING_TV : TRENDING_MOVIE}/${interval}`, {});
 
   if (!data) {
     return <Loading />;
   }
 
   return (
-    <>
-      <Flex align="center" justify="between">
-        <Heading size="8">Trending</Heading>
-        <ToggleGroup
-          onChange={handleIntervalChange}
-          options={[
-            { label: "Today", value: "day" },
-            { label: "Week", value: "week" },
-          ]}
-          value={interval}
-        />
+    <Section size="1">
+      <Flex direction="column" gap="5">
+        <Flex align="center" justify="between">
+          <LinkGroup
+            options={[
+              { label: "Movie", match: "/trending/movie", to: `/trending/movie?interval=${interval}` },
+              { label: "TV", match: "/trending/tv", to: `/trending/tv?interval=${interval}` },
+            ]}
+          />
+          <ToggleGroup
+            onClick={(value) => setSearchParams({ interval: value }, { replace: true })}
+            options={INTERVAL_OPTIONS}
+            value={interval}
+          />
+        </Flex>
+        <ImageGrid images={toImageCells(data.results, media)} onClick={(image) => navigate(`/${media}/${image.id}/summary`)} />
       </Flex>
-      <ImageGrid images={gridData} onClick={(image) => navigate(`/movie/${image.id}/reviews`)} />
-      <Pagination maxPages={data.total_pages} onClick={handlePageChange} page={page} />
-    </>
+    </Section>
   );
 };

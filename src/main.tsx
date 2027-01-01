@@ -1,10 +1,10 @@
+import "@radix-ui/themes/styles.css";
+import { App } from "@ics4u-assignment-04/App";
+import { ErrorBoundary } from "@ics4u-assignment-04/components";
+import { Theme } from "@radix-ui/themes";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { App } from "./App.tsx";
-import "@radix-ui/themes/styles.css";
-import { Theme } from "@radix-ui/themes";
 import { BrowserRouter } from "react-router-dom";
-import { ErrorBoundary } from "./components/site/ErrorBoundary.tsx";
 
 const rootElement = document.getElementById("root");
 
@@ -14,12 +14,12 @@ if (!rootElement) {
 
 createRoot(rootElement).render(
   <StrictMode>
-    <Theme>
-      <ErrorBoundary>
+    <ErrorBoundary>
+      <Theme>
         <BrowserRouter>
           <App />
         </BrowserRouter>
-      </ErrorBoundary>
-    </Theme>
+      </Theme>
+    </ErrorBoundary>
   </StrictMode>,
 );

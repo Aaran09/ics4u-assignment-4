@@ -24,3 +24,38 @@ export const GENRES = {
     { id: "10765", label: "Sci-Fi", value: "sci-fi" },
   ],
 };
+
+export const MOVIE_CATEGORIES = [
+  { label: "Now Playing", value: "now_playing" },
+  { label: "Popular", value: "popular" },
+  { label: "Top Rated", value: "top_rated" },
+  { label: "Upcoming", value: "upcoming" },
+];
+
+export const TV_CATEGORIES = [
+  { label: "Airing Today", value: "airing_today" },
+  { label: "On The Air", value: "on_the_air" },
+  { label: "Popular", value: "popular" },
+  { label: "Top Rated", value: "top_rated" },
+];
+
+export const NAV_LINKS = [
+  { label: "Movie", match: "/movie/category", to: "/movie/category/now_playing" },
+  { label: "TV", match: "/tv/category", to: "/tv/category/airing_today" },
+  { label: "Trending", match: "/trending", to: "/trending/movie?interval=day" },
+  { label: "Genre", match: "/genre", to: "/genre/movie/action" },
+];
+
+export const SEARCH_OPTIONS = [
+  { label: "Movie", value: "movie" },
+  { label: "TV", value: "tv" },
+  { label: "Person", value: "person" },
+];
+
+export const INTERVAL_OPTIONS = [
+  { label: "Today", value: "day" },
+  { label: "Week", value: "week" },
+];
+
+export const GITHUB_URL = "https://github.com/Aaran09/ics4u-assignment-4";
+export const LINKEDIN_URL = "https://linkedin.com/in/YOUR_LINKEDIN";
